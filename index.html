@@ -328,6 +328,21 @@ body{padding-bottom:80px}
 .tabs.sub::-webkit-scrollbar{display:none}
 .tabs.sub button{flex:0 0 auto;white-space:nowrap;border-radius:999px;padding:0 16px}
 
+/* ስሞች ጎልተው: አይከን ትንሽ፣ ስም ትልቅ */
+#secs .mi .ic{font-size:1.25rem}
+#secs .mi .lb{font-size:.8rem;font-weight:800}
+
+/* ኮምፒውተር: ሀምበርገር የለም፣ ምናሌው ሁልጊዜ ክፍት በ2 ረድፍ (ያው ጥቁር ቡኒ ባክግራውንድ) */
+@media (min-width:900px){
+  #burger{display:none!important}
+  #secs.side{max-height:none;opacity:1;overflow:visible;padding:14px;margin:0 0 14px;border-width:2px;box-shadow:0 12px 30px rgba(74,44,29,.35)}
+  #secs .mnm{display:none}
+  #secs .mgrid{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));grid-template-rows:repeat(2,auto);grid-auto-flow:row;max-width:none;gap:10px}
+  #secs .mi{flex-direction:row;gap:10px;min-height:62px;padding:8px 12px}
+  #secs .mi .ic{font-size:1.1rem;opacity:.85}
+  #secs .mi .lb{font-size:1.08rem;font-weight:800;text-align:left;padding:0}
+}
+
 @media print{
   :root{--bg:#fff;--card:#fff;--ink:#000;--line:#999;--muted:#444;--soft:#eee;--accent:#4a2c1d;--accent-ink:#fff;--err:#b00}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -690,6 +705,24 @@ body{padding-bottom:80px}
       <div class="gen" data-i="st_note"></div>
     </section>
 
+    <!-- Settings: የማስተካከያ ጊዜ ገደብ (Super Admin) -->
+    <section class="panel noprint" id="ewp" hidden style="margin-top:14px">
+      <h3 class="sh" data-i="ew_title"></h3>
+      <div class="hint" data-i="ew_note"></div>
+      <div class="recbar">
+        <div><label for="ew_ds" data-i="ew_ds_lb"></label><select id="ew_ds"></select></div>
+        <div><label for="ew_q" data-i="search"></label><input id="ew_q" autocomplete="off"></div>
+        <div style="align-self:end"><button type="button" class="mini" id="ew_ref" data-i="refresh" style="width:100%"></button></div>
+      </div>
+      <div class="setbar">
+        <div><label for="ew_bulk" data-i="ew_bulk"></label><select id="ew_bulk"></select></div>
+        <button type="button" class="mini" id="ew_apply" data-i="ew_apply"></button>
+      </div>
+      <div class="msg" id="m_ew" role="status" aria-live="polite"></div>
+      <div id="ew_list"></div>
+      <button type="button" class="submit" id="ew_save" data-i="save" style="width:100%;margin-top:8px"></button>
+    </section>
+
     <!-- የዕቃ ዝርዝር (መደብ / እቃ) ማስተካከያ -->
     <section class="panel noprint" id="invMgr" hidden>
       <div class="mrow">
@@ -926,12 +959,17 @@ TR.push(
  ["waste_date","የባከነበት ቀን","Wastage date"],["waste_reason","የባከነበት ምክንያት","Reason for wastage"],
  ["waste_reason_ph","የባከነበት ምክንያት (ለምሳሌ፦ ተበላሸ፣ ጊዜው አለፈ፣ ተደፋ)","Reason (e.g. spoiled, expired, spilled)"],
  ["waste_qty","የባከነ ብዛት","Wasted qty"],["w_total","ጠቅላላ ድምር","Total"],
- ["e_EDIT_EXPIRED","ከተመዘገበ ከ1 ቀን በላይ ስለሆነ ማስተካከል/መሰረዝ አይቻልም","More than 1 day since it was recorded — editing/deleting is no longer allowed"],
- ["edit_locked","🔒 ተዘግቷል","🔒 Locked"],["edit_locked_tip","ከተመዘገበ ከ1 ቀን በላይ ሆኗል","Recorded more than 1 day ago"],
+ ["e_EDIT_EXPIRED","የማስተካከያ/መሰረዝ ጊዜው አልፏል","The edit/delete time limit has passed"],
+ ["edit_locked","🔒 ተዘግቷል","🔒 Locked"],["edit_locked_tip","የማስተካከያ ጊዜው አልፏል","Edit time limit has passed"],
  ["e_BAD_REASON","የባከነበትን ምክንያት ይጻፉ","Enter the reason for wastage"],
  ["sum_p_total","ጠቅላላ ግዥ","Total purchases"],["sum_p_stock","አሁን በስቶር ያለ","Current in stock"],
  ["sum_p_waste","ብክነት (Wastage)","Wastage"],["sum_p_used","ጥቅም ላይ የዋለ (Used)","Used"],
- ["sum_formula","ጥቅም ላይ የዋለ = ጠቅላላ ግዥ − በስቶር ያለ − ብክነት ፤ ልዩነት = ሽያጭ − (ጥቅም ላይ የዋለ + ደመወዝ + አገልግሎት)","Used = Total purchases − Current in stock − Wastage; Difference = Sales − (Used + Payroll + Operating costs)"]
+ ["sum_formula","ጥቅም ላይ የዋለ = ጠቅላላ ግዥ − በስቶር ያለ − ብክነት ፤ ልዩነት = ሽያጭ − (ጥቅም ላይ የዋለ + ደመወዝ + አገልግሎት)","Used = Total purchases − Current in stock − Wastage; Difference = Sales − (Used + Payroll + Operating costs)"],
+ ["ew_title","የማስተካከያ/መሰረዝ ጊዜ ገደብ","Edit / Delete time limit"],
+ ["ew_note","ነባሪው ለሁሉም 24 ሰዓት ነው። ሰዓቱ የሚቆጠረው መዝገቡ ከተመዘገበበት ጊዜ ነው (ከተሸጠበት/ከተገዛበት ቀን አይደለም)። Super Admin ሁልጊዜ ያለ ገደብ ማስተካከል ይችላል።","Default is 24 hours for everyone. Time counts from when the record was entered (not the sale/purchase date). Super Admin is never limited."],
+ ["ew_ds_lb","የመዝገብ አይነት","Record type"],["ew_regday","የተመዘገበበት ቀን","Entered on"],["ew_eth","ዓ.ል.","E.C."],["ew_limit","ገደብ","Limit"],
+ ["ew_def","ነባሪ ({0} ሰዓት)","Default ({0} h)"],["ew_h","ሰዓት","hours"],["ew_free","ያለ ገደብ (Free)","No limit (Free)"],
+ ["ew_bulk","ለታዩት ቀናት ሁሉ","For all listed days"],["ew_apply","ለታዩት ሁሉ ተግብር","Apply to all listed"],["ew_nochange","ምንም ለውጥ የለም","No changes"]
 );
 TR.forEach(([k, a, e]) => { L.am[k] = a; L.en[k] = e; });
 let lang = localStorage.getItem("amana_lang") === "en" ? "en" : "am";
@@ -1263,6 +1301,7 @@ function buildNav() {
     };
     gr.appendChild(b);
   });
+  gr.style.setProperty("--cols", Math.ceil(secs.length / 2));
   sn.appendChild(gr);
   const subs = P[SEC] || [];
   const bn = $("subs"); bn.innerHTML = ""; bn.hidden = subs.length < 2;
@@ -1315,7 +1354,7 @@ function showView(sec, sub) {
   const form = FORMS[sec + "/" + sub], isRec = sec === "records", isMenu = sec === "menu",
         isUL = sec === "users" && sub === "list", isSet = sec === "settings", isInv = sec === "stock" && sub === "cat", isCarry = sec === "stock" && sub === "carry";
   ["f", "fs", "fi", "fw", "fe", "fp", "fo", "fu"].forEach(id => $(id).hidden = id !== form);
-  $("recs").hidden = !isRec; $("menuMgr").hidden = !isMenu; $("ulp").hidden = !isUL; $("setp").hidden = !isSet; $("invMgr").hidden = !isInv; $("carryP").hidden = !isCarry;
+  $("recs").hidden = !isRec; $("menuMgr").hidden = !isMenu; $("ulp").hidden = !isUL; $("setp").hidden = !isSet; $("ewp").hidden = !isSet; $("invMgr").hidden = !isInv; $("carryP").hidden = !isCarry;
   $("rep").hidden = !!form || isRec || isMenu || isUL || isSet || isInv || isCarry;
   if (form) {
     if (form === "f") { if (!MENU.length) loadMenu(); loadWaiters(); }
@@ -1330,7 +1369,7 @@ function showView(sec, sub) {
   else if (isInv) loadInvMgr();
   else if (isCarry) loadCarry();
   else if (isUL) loadUsers();
-  else if (isSet) loadSettings();
+  else if (isSet) { loadSettings(); loadEw(); }
   else loadReport();
 }
 
@@ -1880,6 +1919,82 @@ $("st_del").addEventListener("click", async () => {
     if (!j.ok) { setMsg("m_set", errText(j.error), "err"); return; }
     PROLE = ""; loadSettings();
   } catch (err) { if (err.message !== "AUTH") setMsg("m_set", t("e_NET"), "err"); }
+});
+
+/* ===== Settings: የማስተካከያ ጊዜ ገደብ ===== */
+const EWDS = ["opex", "sales", "stock", "issue", "waste", "emp", "pay"];
+let EW = {ds: "", days: [], pend: {}, def: 24}, EWREQ = 0;
+const ewCur = x => x.hours === null ? "default" : String(x.hours);
+function ewOpts(sl) {
+  const keep = sl.value || "default"; sl.innerHTML = "";
+  [["default", t("ew_def", EW.def)], ["24", "24 " + t("ew_h")], ["48", "48 " + t("ew_h")], ["0", t("ew_free")]].forEach(([v, l]) => sl.add(new Option(l, v)));
+  sl.value = keep;
+}
+function fillEwDs() {
+  const s = $("ew_ds"), keep = s.value || "opex"; s.innerHTML = "";
+  EWDS.forEach(k => s.add(new Option(t("ds_" + k), k))); s.value = keep;
+  ewOpts($("ew_bulk"));
+}
+const ewRows = () => {
+  const f = $("ew_q").value.trim().toLowerCase();
+  return EW.days.filter(x => !f || (x.d + " " + x.eth).toLowerCase().indexOf(f) >= 0);
+};
+async function loadEw(quiet) {
+  if (!AUTH || !AUTH.sup) return;
+  fillEwDs();
+  if (!quiet) setMsg("m_ew", t("loading"));
+  const my = ++EWREQ;
+  try {
+    const j = await api("ew_get", {ds: $("ew_ds").value});
+    if (my !== EWREQ) return;
+    if (!j.ok) { setMsg("m_ew", errText(j.error), "err"); return; }
+    EW.ds = $("ew_ds").value; EW.days = j.days; EW.def = j.def;
+    if (!quiet) setMsg("m_ew", "");
+    renderEw();
+  } catch (err) { if (err.message !== "AUTH") setMsg("m_ew", t("e_NET"), "err"); }
+}
+function renderEw() {
+  const box = $("ew_list"); box.innerHTML = "";
+  const rows = ewRows();
+  if (!rows.length) { box.appendChild(el("div", t("none"), "hint")); return; }
+  const w = el("div", null, "tw"), tb = document.createElement("table");
+  const hr = tb.createTHead().insertRow();
+  [t("c_no"), t("ew_regday"), t("ew_eth"), t("c_qty"), t("ew_limit")].forEach(x => hr.appendChild(el("th", x)));
+  const body = tb.createTBody();
+  rows.forEach((x, i) => {
+    const tr = body.insertRow();
+    tr.appendChild(el("td", i + 1, "rk")); tr.appendChild(el("td", x.d)); tr.appendChild(el("td", x.eth)); tr.appendChild(el("td", x.n, "n"));
+    const td = el("td"), sl = document.createElement("select");
+    sl.style.minWidth = "160px"; sl.style.minHeight = "40px";
+    ewOpts(sl);
+    sl.value = EW.pend[x.d] !== undefined ? EW.pend[x.d] : ewCur(x);
+    sl.onchange = () => { EW.pend[x.d] = sl.value; };
+    td.appendChild(sl); tr.appendChild(td);
+  });
+  w.appendChild(tb); box.appendChild(w);
+}
+$("ew_ds").addEventListener("change", () => { EW.pend = {}; loadEw(); });
+$("ew_ref").addEventListener("click", () => { EW.pend = {}; loadEw(); });
+$("ew_q").addEventListener("input", renderEw);
+$("ew_apply").addEventListener("click", () => {
+  const v = $("ew_bulk").value;
+  ewRows().forEach(x => { EW.pend[x.d] = v; });
+  renderEw();
+});
+$("ew_save").addEventListener("click", async () => {
+  const g = {};
+  EW.days.forEach(x => { const p = EW.pend[x.d]; if (p !== undefined && p !== ewCur(x)) (g[p] = g[p] || []).push(x.d); });
+  const keys = Object.keys(g);
+  if (!keys.length) { setMsg("m_ew", t("ew_nochange")); return; }
+  $("ew_save").disabled = true; setMsg("m_ew", t("sending"));
+  try {
+    for (const h of keys) {
+      const j = await api("ew_set", {ds: EW.ds, days: g[h], hours: h});
+      if (!j.ok) { setMsg("m_ew", errText(j.error), "err"); return; }
+    }
+    EW.pend = {}; setMsg("m_ew", "✓ " + t("saved"), "ok"); loadEw(true);
+  } catch (err) { if (err.message !== "AUTH") setMsg("m_ew", t("e_NET"), "err"); }
+  finally { $("ew_save").disabled = false; }
 });
 
 /* ===== ሪፖርቶች ===== */
@@ -2498,7 +2613,7 @@ function applyLang() {
       else if (SEC === "stock" && SUB === "carry") renderCarry();
       else if (SEC === "menu") renderMenuMgr();
       else if (SEC === "users") renderUsers();
-      else if (SEC === "settings") { if (PM) renderPermTable(); }
+      else if (SEC === "settings") { if (PM) renderPermTable(); fillEwDs(); if (EW.days.length) renderEw(); }
       else if (LASTREP) { buildControls(); $("rt").textContent = titleFor(); $("rbrand").textContent = t("app") + " — " + titleFor(); drawReport(); }
     }
   }
