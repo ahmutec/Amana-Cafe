@@ -275,7 +275,7 @@ dialog .btns .mini{min-height:50px}
 .pm td.sub{padding-left:24px}
 .pm td{white-space:normal}
 
-/* ዕቃ ክምችት */
+/* ጥሬ ዕቃ */
 .pitems{display:grid;gap:8px}
 .pit{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 10px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
 .pit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
@@ -358,6 +358,7 @@ body{padding-bottom:80px}
 }
 </style>
 <!-- ሎጎ: LOGO_DATA ላይ base64 ካስገቡ ኔት ሳይጠብቅ ወዲያው ይታያል። ባዶ ከሆነ ከ GitHub ያወርዳል (ዝግተኛ ኔት ላይ ይዘገያል)። -->
+<style>body.ext{--bg:#e9f0f7;--line:#bfd0e2;--soft:#dde8f3;--accent:#24496e;--t1:#24496e;background:linear-gradient(160deg,#dbe7f3 0%,#eef4fa 45%,#d3e1ef 100%) fixed,var(--bg)}</style>
 <style id="logo-style">:root{--logo:none}.logo{background-color:#f3e9da}</style>
 <script>
 (function(){
@@ -631,10 +632,10 @@ body{padding-bottom:80px}
       <button class="submit" id="b_pay" type="submit" data-i="submit"></button>
     </form>
 
-    <!-- ወጪ መመዝገቢያ -->
+    <!-- ወጪ መመዝገቢያ (ውጫዊ ወጪም ይህንኑ ፎርም ይጠቀማል) -->
     <form id="fo" class="fm noprint" novalidate hidden>
       <div>
-        <label for="op_type" data-i="c_exp_type"></label>
+        <label for="op_type" id="op_type_lb" data-i="c_exp_type"></label><input id="op_by" autocomplete="off" maxlength="100" hidden>
         <select id="op_type"></select>
       </div>
       <div>
@@ -659,9 +660,43 @@ body{padding-bottom:80px}
         <label for="op_rcpt" data-i="c_receipt"></label>
         <input id="op_rcpt" autocomplete="off" maxlength="100" data-ph="receipt_ph">
       </div>
+      <div id="op_filebox" hidden><label for="op_file" data-i="rc_file"></label><input id="op_file" type="file" accept="image/*,application/pdf"></div>
       <div><label for="op_note" data-i="c_addnote"></label><textarea id="op_note" data-ph="op_note_ph"></textarea></div>
       <div class="msg" id="m_opex" role="status" aria-live="polite"></div>
       <button class="submit" id="b_opex" type="submit" data-i="submit"></button>
+    </form>
+
+    <!-- ዕቁብ መመዝገቢያ -->
+    <form id="feq" class="fm noprint" novalidate hidden>
+      <div class="row2">
+        <div><label for="eq_kind" data-i="eq_kind"></label><select id="eq_kind"></select></div>
+        <div><label for="eq_amt" data-i="c_amount"></label><input id="eq_amt" type="number" inputmode="decimal" min="0" step="any"></div>
+      </div>
+      <div class="row2">
+        <div><label for="eq_no" data-i="eq_no"></label><input id="eq_no" type="number" inputmode="numeric" min="1" step="1"></div>
+        <div><label data-i="eq_out_date"></label><div id="c_eq"></div></div>
+      </div>
+      <div class="row2"><div><label for="eq_dur" data-i="eq_dur"></label><input id="eq_dur" type="number" inputmode="numeric" min="1" step="1"></div><div><label for="eq_unit" data-i="eq_unit"></label><select id="eq_unit"></select></div></div>
+      <div><label for="eq_by" data-i="eq_by"></label><input id="eq_by" autocomplete="off"></div>
+      <div><label for="eq_rc" data-i="eq_rc"></label><input id="eq_rc" type="file" accept="image/*,application/pdf"></div>
+      <div><label for="eq_note" data-i="c_addnote"></label><textarea id="eq_note" data-ph="op_note_ph"></textarea></div>
+      <div class="msg" id="m_eq" role="status" aria-live="polite"></div>
+      <button class="submit" id="b_eq" type="submit" data-i="submit"></button>
+    </form>
+
+    <!-- ዕቁብ ወጪ የተደረገ -->
+    <form id="fqo" class="fm noprint" novalidate hidden>
+      <div class="sum" style="grid-template-columns:1fr"><div><small data-i="eq_bal"></small><b id="qo_bal">0</b></div></div>
+      <div class="row2">
+        <div><label for="qo_mode" data-i="qo_mode"></label><select id="qo_mode"></select></div>
+        <div id="qo_amtbox" hidden><label for="qo_amt" data-i="c_amount"></label><input id="qo_amt" type="number" inputmode="decimal" min="0" step="any"></div>
+      </div>
+      <div class="row2">
+        <div><label data-i="eq_out_date"></label><div id="c_qo"></div></div>
+        <div><label for="qo_purpose" data-i="qo_purpose"></label><input id="qo_purpose" autocomplete="off"></div>
+      </div>
+      <div class="msg" id="m_qo" role="status" aria-live="polite"></div>
+      <button class="submit" id="b_qo" type="submit" data-i="submit"></button>
     </form>
 
     <!-- ተጠቃሚ መመዝገቢያ -->
@@ -723,7 +758,7 @@ body{padding-bottom:80px}
       <button type="button" class="submit" id="ew_save" data-i="save" style="width:100%;margin-top:8px"></button>
     </section>
 
-    <!-- የዕቃ ዝርዝር (መደብ / እቃ) ማስተካከያ -->
+    <!-- የጥሬ ዕቃ ዝርዝር (መደብ / እቃ) ማስተካከያ -->
     <section class="panel noprint" id="invMgr" hidden>
       <div class="mrow">
         <div><label for="i_cat" data-i="category"></label><select id="i_cat"></select></div>
@@ -835,7 +870,7 @@ const L = {am: {}, en: {}};
 const TR = [
  ["app","አማና ካፌ ማኔጅመንት ሲስተም","Amana Cafe Management System"],
  ["welcome","ወደ አማና ካፌ ማኔጅመንት ሲስተም በሰላም መጡ","Welcome to Amana Cafe Management System"],
- ["pg_home","መነሻ ገጽ","Home"],["pg_sales","አማና ካፌ ሽያጭ","Amana Cafe Sales"],["pg_stock","አማና ካፌ የዕቃ ክምችት","Amana Cafe Inventory"],
+ ["pg_home","መነሻ ገጽ","Home"],["pg_sales","አማና ካፌ ሽያጭ","Amana Cafe Sales"],["pg_stock","አማና ካፌ ጥሬ ዕቃ","Amana Cafe Raw Material"],
  ["pg_payroll","አማና ካፌ የሠራተኞች አስተዳደር","Amana Cafe Staff Management"],["pg_opex","አማና ካፌ ወጪዎች","Amana Cafe Expenses"],
  ["pg_summary","አማና ካፌ የወር ሪፖርት","Amana Cafe Monthly Summary"],["pg_records","አማና ካፌ ማስተካከያ","Amana Cafe Edit / Delete"],
  ["pg_menu","አማና ካፌ የምግብ ሜኑ ማስተካከያ","Amana Cafe Food Menu Management"],
@@ -854,7 +889,7 @@ const TR = [
  ["cp_title","የይለፍ ቃል ቀይር","Change password"],["cp_sub","ለደህንነትዎ አዲስ የይለፍ ቃል (ቢያንስ 4 ቁምፊ) ይፍጠሩ። ከዚያ በኋላ ብቻ ሲስተሙን ማየት ይችላሉ።","For your security, create a new password (at least 4 characters) before using the system."],
  ["cp_btn","አዲሱን የይለፍ ቃል አስቀምጥ","Save new password"],
  ["signing","በመግባት ላይ...","Signing in..."],["sending","በመላክ ላይ...","Sending..."],["loading","በመጫን ላይ...","Loading..."],
- ["sec_home","መነሻ","Home"],["sec_sales","ሽያጭ","Sales"],["sec_stock","የዕቃ ክምችት","Inventory"],["sec_payroll","የሠራተኞች አስተዳደር","Staff Management"],["sec_opex","ወጪዎች","Expenses"],
+ ["sec_home","መነሻ","Home"],["sec_sales","ሽያጭ","Sales"],["sec_stock","ጥሬ ዕቃ","Raw Material"],["sec_payroll","የሠራተኞች አስተዳደር","Staff Management"],["sec_opex","ወጪዎች","Expenses"],
  ["sec_menu","የምግብ ሜኑ","Food Menu"],["sec_summary","የወር ሪፖርት","Monthly Summary"],["sec_records","ማስተካከያ","Edit / Delete"],
  ["sec_users","ተጠቃሚዎች","Users"],["sec_settings","ቅንብር","Settings"],
  ["s_rec","ዕቃዎችን መመዝገቢያ","Record Items"],["s_daily","ዕለታዊ","Daily"],["s_weekly","ሳምንታዊ","Weekly"],["s_monthly","ወርሃዊ","Monthly"],
@@ -882,9 +917,9 @@ const TR = [
  ["gen","የተሰላበት: ","Generated: "],["none","በዚህ ጊዜ የተመዘገበ የለም","Nothing recorded for this period"],
  ["total_qty","ጠቅላላ ብዛት","Total quantity"],["total_money","ጠቅላላ ገንዘብ (ብር)","Total amount (Birr)"],["sum","ድምር","Total"],
  ["daily_sales","የዕለቱ ሽያጭ","Daily sales"],["weekly_sales","የሳምንቱ ሽያጭ","Weekly sales"],["sales_year","የ{0} ዓ.ል. ሽያጭ (ብር)","Sales for {0} E.C. (Birr)"],
- ["daily_stock","ዕለታዊ ስቶክ ገቢ/ወጪ","Daily inventory in/out"],["weekly_stock","ሳምንታዊ ስቶክ ገቢ/ወጪ","Weekly inventory in/out"],["stock_year","የ{0} ዓ.ል. ስቶክ (ብር)","Inventory for {0} E.C. (Birr)"],
+ ["daily_stock","ዕለታዊ ጥሬ ዕቃ ገቢ/ወጪ","Daily raw material in/out"],["weekly_stock","ሳምንታዊ ጥሬ ዕቃ ገቢ/ወጪ","Weekly raw material in/out"],["stock_year","የ{0} ዓ.ል. ጥሬ ዕቃ (ብር)","Raw material for {0} E.C. (Birr)"],
  ["in_total","ገቢ ጠቅላላ (ብር)","Total in (Birr)"],["out_total","ወጪ ጠቅላላ (ብር)","Total out (Birr)"],["in_grid","ገቢ (የተገዛ)","In (purchased)"],["out_grid","ወጪ (የወጣ)","Out (used)"],
- ["cur_title","አሁን ስቶር ላይ ያሉ እቃዎች","Currently in store"],["total_title","ጠቅላላ የተገዙ እቃዎች (Total Purchase)","Total Purchase"],
+ ["cur_title","አሁን ስቶር ላይ ያሉ ጥሬ ዕቃዎች","Raw material currently in store"],["total_title","ጠቅላላ የተገዙ እቃዎች (Total Purchase)","Total Purchase"],
  ["stock_value","የስቶኩ ጠቅላላ ዋጋ (ብር)","Stock value (Birr)"],["items_count","የእቃ አይነቶች","Item types"],
  ["c_no","ተ.ቁ","No."],["c_total_in","ጠቅላላ የገባ ብዛት","Total quantity in"],["c_spent","ጠቅላላ የወጣ ወጪ (ብር)","Total spent (Birr)"],["c_total_val","ጠቅላላ ድምር (ብር)","Total value (Birr)"],
  ["day","ቀን","Day"],["col_total","ጠቅላላ","Total"],["year_total","የዓመቱ ጠቅላላ ገንዘብ (ብር)","Year total (Birr)"],
@@ -893,8 +928,8 @@ const TR = [
  ["opex_title","አማና ካፌ ወርሃዊ ወጭዎች","Amana Cafe Monthly Expenses"],["opex_year","{0} ዓ.ል.","{0} E.C."],
  ["sum_title","የወር ሪፖርት — {0} ዓ.ል.","Monthly report — {0} E.C."],["c_month","ወር","Month"],["c_sales_t","ጠቅላላ ሽያጭ","Total sales"],["c_purch","የአስቤዛ ወጭ","Purchases"],["c_payroll","የደመወዝ ወጭ","Payroll"],["c_opex","የአገልግሎት ወጭ","Operating costs"],["c_diff","ልዩነት","Difference"],
  ["sum_formula","ልዩነት = ሽያጭ − (አስቤዛ + ደመወዝ + አገልግሎት)","Difference = Sales − (Purchases + Payroll + Operating costs)"],
- ["rec_what","የትኛውን ልዩ?","Which records?"],["search","ፈልግ","Search"],["rec_note","የመጨረሻዎቹ 300 መዝገቦች ይታያሉ። ለማረም «አስተካክል»፣ ለማጥፋት «ሰርዝ» ይጫኑ።","Latest 300 records are shown. Use Edit to correct or Delete to remove."],
- ["ds_sales","ሽያጭ","Sales"],["ds_stock","ስቶክ ገቢ/ወጪ","Inventory in/out"],["ds_emp","ሰራተኞች","Staff"],["ds_pay","ደመወዝ ክፍያዎች","Salary payments"],["ds_opex","ወጪዎች","Expenses"],
+ ["rec_what","የትኛውን ልዩ?","Which records?"],["search","ፈልግ","Search"],["rec_note","የመጨረሻዎቹ 1000 መዝገቦች ይታያሉ። ለማረም «አስተካክል»፣ ለማጥፋት «ሰርዝ» ይጫኑ።","Latest 1000 records are shown. Use Edit to correct or Delete to remove."],
+ ["ds_sales","ሽያጭ","Sales"],["ds_stock","ጥሬ ዕቃ ገቢ/ወጪ","Raw material in/out"],["ds_emp","ሰራተኞች","Staff"],["ds_pay","ደመወዝ ክፍያዎች","Salary payments"],["ds_opex","ወጪዎች","Expenses"],
  ["edit","አስተካክል","Edit"],["del","ሰርዝ","Delete"],["save","አስቀምጥ","Save"],["cancel","ተው","Cancel"],["confirm_del","ይህ መዝገብ እስከመጨረሻው ይሰረዛል። እርግጠኛ ነዎት?","This record will be permanently deleted. Are you sure?"],
  ["c_time","ሰዓት","Time"],["c_waiter","ወይተር","Waiter"],["c_cat","መደብ","Category"],["c_item","አይነት","Item"],["c_qty","ብዛት","Qty"],["c_totalb","ድምር","Total"],["c_note","አስተያየት","Note"],["c_price","ዋጋ","Price"],
  ["edit_title","መዝገብ አስተካክል","Edit record"],["no_perm","ፈቃድ የለዎትም","Not allowed"],["actions","ተግባር","Actions"],
@@ -948,7 +983,7 @@ TR.push(
  ["s_exp_rec","ወጪ መመዝገቢያ","Record Expense"],["s_mon","የወር ሪፖርት","Month Report"],["s_mons","የወራቶች ሪፖርት","Months Report"],
  ["opex_month_title","የወር ወጪ ሪፖርት — {0} {1}","Monthly expense report — {0} {1}"],
  ["mail_sent","የእንኳን ደህና መጡ መልእክት ወደ ኢሜይሉ ተልኳል","Welcome email sent"],["mail_failed","ኢሜይል መላክ አልተቻለም (ምዝገባው ተሳክቷል)","Email could not be sent (user was saved)"],
- ["s_buy","የተገዙ እቃዎች","Purchased Items"],["s_out","ወጪ የተደረጉ እቃዎች","Items Issued"],["s_cat","የዕቃ ዝርዝር","Item Catalog"],
+ ["s_buy","የተገዙ እቃዎች","Purchased Items"],["s_out","ወጪ የተደረጉ እቃዎች","Items Issued"],["s_cat","የጥሬ ዕቃ ዝርዝር","Raw Material Catalog"],
  ["ds_stock","የተገዙ እቃዎች","Purchased Items"],["ds_issue","ወጪ የተደረጉ እቃዎች","Items Issued"],
  ["daily_buy","በየቀኑ የሚገዙ","Daily Purchases"],["seasonal_buy","ወቅታዊ ግዥ","Seasonal Purchases"],
  ["daily_cat","በየቀኑ የሚገዙ / Daily Purchases","በየቀኑ የሚገዙ / Daily Purchases"],["issue_date","ወጪ የተደረገበት ቀን","Issue date"],
@@ -964,13 +999,28 @@ TR.push(
  ["e_BAD_REASON","የባከነበትን ምክንያት ይጻፉ","Enter the reason for wastage"],
  ["sum_p_total","ጠቅላላ ግዥ","Total purchases"],["sum_p_stock","አሁን በስቶር ያለ","Current in stock"],
  ["sum_p_waste","ብክነት (Wastage)","Wastage"],["sum_p_used","ጥቅም ላይ የዋለ (Used)","Used"],
- ["sum_formula","ጥቅም ላይ የዋለ = ጠቅላላ ግዥ − በስቶር ያለ − ብክነት ፤ ልዩነት = ሽያጭ − (ጥቅም ላይ የዋለ + ደመወዝ + አገልግሎት)","Used = Total purchases − Current in stock − Wastage; Difference = Sales − (Used + Payroll + Operating costs)"],
+ ["sum_formula","ጥቅም ላይ የዋለ = ጠቅላላ ግዥ − በስቶር ያለ − ብክነት ፤ ልዩነት = ሽያጭ − (ጥቅም ላይ የዋለ + ደመወዝ + አገልግሎት) ፤ ልዩነት + ዕቁብ = ልዩነት + (የተመዘገበ ዕቁብ − ወጪ የተደረገ ዕቁብ)","Used = Total purchases − Current in stock − Wastage; Difference = Sales − (Used + Payroll + Operating costs); Difference + Equb = Difference + (Equb saved − Equb paid out)"],
  ["ew_title","የማስተካከያ/መሰረዝ ጊዜ ገደብ","Edit / Delete time limit"],
  ["ew_note","ነባሪው ለሁሉም 24 ሰዓት ነው። ሰዓቱ የሚቆጠረው መዝገቡ ከተመዘገበበት ጊዜ ነው (ከተሸጠበት/ከተገዛበት ቀን አይደለም)። Super Admin ሁልጊዜ ያለ ገደብ ማስተካከል ይችላል።","Default is 24 hours for everyone. Time counts from when the record was entered (not the sale/purchase date). Super Admin is never limited."],
  ["ew_ds_lb","የመዝገብ አይነት","Record type"],["ew_regday","የተመዘገበበት ቀን","Entered on"],["ew_eth","ዓ.ል.","E.C."],["ew_limit","ገደብ","Limit"],
  ["ew_def","ነባሪ ({0} ሰዓት)","Default ({0} h)"],["ew_h","ሰዓት","hours"],["ew_free","ያለ ገደብ (Free)","No limit (Free)"],
  ["ew_bulk","ለታዩት ቀናት ሁሉ","For all listed days"],["ew_apply","ለታዩት ሁሉ ተግብር","Apply to all listed"],["ew_nochange","ምንም ለውጥ የለም","No changes"]
 );
+TR.push(
+ ["pg_ext","አማና ካፌ ውጫዊ ወጪ","Amana Cafe External Expense"],["sec_ext","ውጫዊ ወጪ","External Expense"],
+ ["s_equb","ዕቁብ","Equb"],["s_equb_rep","የዕቁብ ሪፖርት","Equb Report"],["s_equb_out","ወጪ የተደረገ","Equb Payout"],
+ ["eq_kind","የዕቁብ አይነት","Equb type"],["ek_daily","ዕለታዊ (ዳይሊ)","Daily"],["ek_weekly","ሳምንታዊ","Weekly"],["ek_biweekly","የሁለት ሳምንት","Bi-weekly"],["ek_monthly","ወርሃዊ","Monthly"],["ek_yearly","ዓመታዊ","Yearly"],
+ ["eq_no","ስንተኛ (1ኛ፣ 2ኛ …) — ቁጥር ብቻ","Turn no. (1st, 2nd …) — number only"],["eq_by","ወጪ ያደረገው አካል","Paid by"],["eq_rc","ደረሰኝ / ስክሪንሹት (ካለ)","Receipt / screenshot (if any)"],
+ ["eq_in","የተቀመጠ ዕቁብ","Equb saved"],["eq_outt","ወጪ የተደረገ","Paid out"],["eq_bal","አሁን ያለ የዕቁብ ቀሪ","Current Equb balance"],
+ ["qo_mode","የወጪው መጠን","Payout amount"],["qo_all","ሁሉንም","All"],["qo_part","የተወሰነ የብር መጠን","A specific amount"],["qo_purpose","ለምን አላማ ዋለ","Purpose"],
+ ["eq_out_date","የወጣበት ቀን","Payout date"],["qo_confirm","ዕቁቡ ወጪ ይደረጋል። እርግጠኛ ነዎት?","The Equb will be paid out. Are you sure?"],
+ ["e_BAD_RECEIPT","ስክሪንሹቱ ትክክል አይደለም ወይም በጣም ትልቅ ነው","Invalid or too large image"],
+ ["e_EQUB_LOW","በዕቁብ ያለው ቀሪ አይበቃም","Not enough Equb balance"],["e_EQUB_EMPTY","ወጪ የሚደረግ የዕቁብ ቀሪ የለም","No Equb balance to pay out"],
+ ["c_equb","ዕቁብ","Equb"],["c_diff2","ልዩነት + ዕቁብ","Difference + Equb"],["equb_year","የዕቁብ ሪፖርት — {0} ዓ.ል.","Equb report — {0} E.C."],
+ ["ds_equb","ዕቁብ","Equb"],["ds_equbout","ዕቁብ ወጪ","Equb payout"],["ds_ext","ውጫዊ ወጪ","External expense"]
+);
+TR.push(["rc_file","ደረሰኝ (ፎቶ ወይም PDF)","Receipt (photo or PDF)"],["eq_dur","የስንት ሳምንት / ወር","Duration"],["eq_unit","ሳምንት ወይስ ወር","Weeks or months"],["u_week","ሳምንት","Weeks"],["u_month","ወር","Months"],["s_equb_mon","የወር ዕቁብ ሪፖርት","Monthly Equb Report"],
+ ["equb_month","የዕቁብ ሪፖርት — {0} {1}","Equb report — {0} {1}"],["pg_ext","BBG Expense","BBG Expense"],["sec_ext","BBG Expense","BBG Expense"],["ds_ext","BBG Expense","BBG Expense"],["eq_no","ስንተኛ እቁብ","Which Equb turn"]);
 TR.forEach(([k, a, e]) => { L.am[k] = a; L.en[k] = e; });
 let lang = localStorage.getItem("amana_lang") === "en" ? "en" : "am";
 function t(k, ...a) { let s = L[lang][k]; if (s === undefined) s = k; a.forEach((v, i) => { s = s.replace("{" + i + "}", v); }); return s; }
@@ -1229,7 +1279,7 @@ function showLogin(message) {
 }
 function logout(message) {
   clearTimeout(idleT);
-  AUTH = null; MENU = []; EMPS = []; SEC = ""; SUB = ""; REQ++;
+  document.body.classList.remove("ext"); AUTH = null; MENU = []; EMPS = []; SEC = ""; SUB = ""; REQ++;
   localStorage.removeItem("amana_auth"); localStorage.removeItem("amana_menu");
   if (typeof message === "string" && message) showLogin(message); else showPublic();
 }
@@ -1242,7 +1292,8 @@ const NAV = {
   sales:   {rec: ["sales.rec", "va"], daily: ["sales.daily", "v"], weekly: ["sales.weekly", "v"], monthly: ["sales.monthly", "v"]},
   stock:   {rec: ["stock.rec", "va"], out: ["stock.iss", "va"], wst: ["stock.wst", "va"], cat: ["stock.items", "v"], cur: ["stock.cur", "v"], carry: ["stock.carry", "va"], daily: ["stock.daily", "v"], weekly: ["stock.weekly", "v"], monthly: ["stock.monthly", "v"], total: ["stock.total", "v"]},
   payroll: {emp: ["payroll.emp", "va"], pay: ["payroll.pay", "va"], rep: ["payroll.rep", "v"]},
-  opex:    {rec: ["opex.rec", "va"], mon: ["opex.rep", "v"], rep: ["opex.rep", "v"]},
+  opex:    {rec: ["opex.rec", "va"], mon: ["opex.rep", "v"], rep: ["opex.rep", "v"], eq: ["equb.rec", "va"], eqrep: ["equb.rep", "v"], eqmon: ["equb.rep", "v"], eqout: ["equb.out", "va"]},
+  ext:     {rec: ["ext.rec", "va"], daily: ["ext.daily", "v"], mon: ["ext.mon", "v"], rep: ["ext.rep", "v"]},
   menu:    {rec: ["menu", "v"]},
   summary: {rep: ["summary", "v"]},
   records: {rec: ["records", "v"]},
@@ -1258,16 +1309,17 @@ function perms() {
   });
   return P;
 }
-const FORMS = {"sales/rec": "f", "stock/rec": "fs", "stock/out": "fi", "stock/wst": "fw", "payroll/emp": "fe", "payroll/pay": "fp", "opex/rec": "fo", "users/rec": "fu"};
+const FORMS = {"sales/rec": "f", "stock/rec": "fs", "stock/out": "fi", "stock/wst": "fw", "payroll/emp": "fe", "payroll/pay": "fp", "opex/rec": "fo", "ext/rec": "fo", "opex/eq": "feq", "opex/eqout": "fqo", "users/rec": "fu"};
 const subLabel = (sec, sub) => {
-  if (sec === "opex") return t(sub === "rec" ? "s_exp_rec" : sub === "mon" ? "s_mon" : "s_mons");
+  if (sec === "opex") return t({rec: "s_exp_rec", mon: "s_mon", rep: "s_mons", eq: "s_equb", eqrep: "s_equb_rep", eqmon: "s_equb_mon", eqout: "s_equb_out"}[sub]);
+  if (sec === "ext") return t({rec: "s_exp_rec", daily: "s_daily", mon: "s_mon", rep: "s_mons"}[sub]);
   if (sec === "sales") return t("ss_" + sub);
   if (sec === "stock" && sub === "rec") return t("s_buy");
   if (sec === "users") return t(sub === "rec" ? "u_reg" : "u_list");
   return t("s_" + sub);
 };
 
-const ICONS = {menu: "🍽️", sales: "💰", stock: "📦", payroll: "👥", opex: "🧾", summary: "📊", records: "✏️", users: "👤", settings: "⚙️"};
+const ICONS = {menu: "🍽️", sales: "💰", stock: "📦", payroll: "👥", opex: "🧾", ext: "📤", summary: "📊", records: "✏️", users: "👤", settings: "⚙️"};
 
 function closeMenu() {
   $("secs").classList.remove("open"); $("burger").classList.remove("open"); $("burger").setAttribute("aria-expanded", "false");
@@ -1353,7 +1405,11 @@ function showView(sec, sub) {
   buildNav();
   const form = FORMS[sec + "/" + sub], isRec = sec === "records", isMenu = sec === "menu",
         isUL = sec === "users" && sub === "list", isSet = sec === "settings", isInv = sec === "stock" && sub === "cat", isCarry = sec === "stock" && sub === "carry";
-  ["f", "fs", "fi", "fw", "fe", "fp", "fo", "fu"].forEach(id => $(id).hidden = id !== form);
+  ["f", "fs", "fi", "fw", "fe", "fp", "fo", "feq", "fqo", "fu"].forEach(id => $(id).hidden = id !== form);
+  const bbg = sec === "ext";
+  document.body.classList.toggle("ext", bbg);
+  $("op_type").hidden = bbg; $("op_by").hidden = !bbg; $("op_filebox").hidden = !bbg;
+  $("op_type_lb").htmlFor = bbg ? "op_by" : "op_type"; $("op_type_lb").dataset.i = bbg ? "eq_by" : "c_exp_type"; $("op_type_lb").textContent = t($("op_type_lb").dataset.i);
   $("recs").hidden = !isRec; $("menuMgr").hidden = !isMenu; $("ulp").hidden = !isUL; $("setp").hidden = !isSet; $("ewp").hidden = !isSet; $("invMgr").hidden = !isInv; $("carryP").hidden = !isCarry;
   $("rep").hidden = !!form || isRec || isMenu || isUL || isSet || isInv || isCarry;
   if (form) {
@@ -1364,6 +1420,7 @@ function showView(sec, sub) {
     if (form === "fp") loadEmps();
     if (form === "fe") refreshWaiterCode(true);
     if (form === "fu") loadUserMeta();
+    if (form === "fqo") loadEqubOut();
   } else if (isRec) loadRecs();
   else if (isMenu) loadMenuMgr();
   else if (isInv) loadInvMgr();
@@ -1475,6 +1532,14 @@ function fillTypes() {
   $("paytype").add(new Option(t("cash"), "cash")); $("paytype").add(new Option(t("account"), "account")); $("paytype").value = kp || "cash";
   const pl = $("poslist"); pl.innerHTML = "";
   ["waiter", "cashier", "chef", "barista", "cleaner", "security"].forEach(k => { const o = document.createElement("option"); o.value = t("pos_" + k); pl.appendChild(o); });
+  const ek = $("eq_kind").value; $("eq_kind").innerHTML = "";
+  ["daily", "weekly", "biweekly", "monthly", "yearly"].forEach(k => $("eq_kind").add(new Option(t("ek_" + k), k)));
+  $("eq_kind").value = ek || "monthly";
+  const eu = $("eq_unit").value; $("eq_unit").innerHTML = "";
+  ["week", "month"].forEach(k => $("eq_unit").add(new Option(t("u_" + k), k)));
+  $("eq_unit").value = eu || "month";
+  const qm = $("qo_mode").value; $("qo_mode").innerHTML = "";
+  $("qo_mode").add(new Option(t("qo_all"), "all")); $("qo_mode").add(new Option(t("qo_part"), "part")); $("qo_mode").value = qm || "all";
 }
 async function loadStockForm() {
   try { const j = await api("inv_full"); if (j.ok) INV = j.cats; } catch (_) {}
@@ -1632,7 +1697,7 @@ $("fw").addEventListener("submit", e => {
   });
 });
 
-/* ===== የዕቃ መደብ / እቃ ማስተካከያ ===== */
+/* ===== የጥሬ ዕቃ መደብ / እቃ ማስተካከያ ===== */
 const curInv = () => INV.find(c => c.category === $("i_cat").value);
 async function loadInvMgr(quiet) {
   if (!AUTH || !has("stock.items", "v")) return;
@@ -1739,17 +1804,97 @@ $("fp").addEventListener("submit", async e => {
   }
 });
 
-/* ===== ወጪ መመዝገብ ===== */
-$("fo").addEventListener("submit", e => {
+/* ===== ወጪ መመዝገብ (ውጫዊ ወጪም ይህንኑ ይጠቀማል) ===== */
+$("fo").addEventListener("submit", async e => {
   e.preventDefault();
   const cause = $("op_cause").value.trim(), reason = $("op_reason").value.trim(), amt = parseFloat($("op_amt").value);
   if (!cause) { setMsg("m_opex", t("e_BAD_CAUSE"), "err"); $("op_cause").focus(); return; }
   if (!reason) { setMsg("m_opex", t("e_BAD_NAME"), "err"); return; }
   if (!(amt >= 0)) { setMsg("m_opex", t("e_BAD_AMOUNT"), "err"); return; }
+  if (SEC === "ext") {
+    const by = $("op_by").value.trim();
+    if (!by) { setMsg("m_opex", t("e_BAD_NAME"), "err"); $("op_by").focus(); return; }
+    $("b_opex").disabled = true;
+    const file = await readReceipt($("op_file"));
+    await post("ext_add", {cause, reason, by, amount: amt, date: calOpex.get(), receipt: $("op_rcpt").value.trim(), file, note: $("op_note").value.trim(), sid: uid()}, "b_opex", "m_opex", () => {
+      ["op_cause", "op_reason", "op_by", "op_amt", "op_rcpt", "op_file", "op_note"].forEach(id => $(id).value = "");
+    });
+    return;
+  }
   postFast("opex_add", {cause, reason, type: $("op_type").value, amount: amt, date: calOpex.get(), receipt: $("op_rcpt").value.trim(), note: $("op_note").value.trim()}, "m_opex", () => {
     $("op_cause").value = ""; $("op_reason").value = ""; $("op_amt").value = ""; $("op_rcpt").value = ""; $("op_note").value = "";
   });
 });
+
+/* ===== ዕቁብ ===== */
+const calEq = makeCal($("c_eq")), calQo = makeCal($("c_qo"));
+function readReceipt(inp) {   // ፎቶውን አሳንሶ (max 1200px) base64 ያደርጋል
+  return new Promise(res => {
+    const f = inp.files && inp.files[0]; if (!f) return res(null);
+    const rd = new FileReader();
+    rd.onload = () => {
+      if (f.type === "application/pdf") return res({data: rd.result});
+      const im = new Image();
+      im.onload = () => {
+        const s = Math.min(1, 1200 / Math.max(im.width, im.height)), cv = document.createElement("canvas");
+        cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
+        cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+        res({data: cv.toDataURL("image/jpeg", 0.7)});
+      };
+      im.onerror = () => res(null); im.src = rd.result;
+    };
+    rd.onerror = () => res(null); rd.readAsDataURL(f);
+  });
+}
+$("feq").addEventListener("submit", async e => {
+  e.preventDefault();
+  const amt = parseFloat($("eq_amt").value), by = $("eq_by").value.trim();
+  if (!(amt > 0)) { setMsg("m_eq", t("e_BAD_AMOUNT"), "err"); return; }
+  if (!by) { setMsg("m_eq", t("e_BAD_NAME"), "err"); return; }
+  setMsg("m_eq", t("sending"));
+  const receipt = await readReceipt($("eq_rc"));
+  await post("equb_add", {kind: $("eq_kind").value, amount: amt, no: $("eq_no").value.trim(), dur: $("eq_dur").value.trim(), unit: $("eq_unit").value, date: calEq.get(), by, receipt, note: $("eq_note").value.trim(), sid: uid()}, "b_eq", "m_eq", () => {
+    ["eq_dur", "eq_amt", "eq_no", "eq_by", "eq_rc", "eq_note"].forEach(id => $(id).value = "");
+  });
+});
+async function loadEqubOut() {
+  try { const j = await api("equb_bal"); if (j.ok) $("qo_bal").textContent = fmt(j.bal) + " " + t("birr"); } catch (_) {}
+}
+$("qo_mode").addEventListener("change", () => { $("qo_amtbox").hidden = $("qo_mode").value !== "part"; });
+$("fqo").addEventListener("submit", async e => {
+  e.preventDefault();
+  const mode = $("qo_mode").value, amt = parseFloat($("qo_amt").value), purpose = $("qo_purpose").value.trim();
+  if (mode === "part" && !(amt > 0)) { setMsg("m_qo", t("e_BAD_AMOUNT"), "err"); return; }
+  if (!purpose) { setMsg("m_qo", t("e_BAD_NAME"), "err"); return; }
+  if (!confirm(t("qo_confirm"))) return;
+  await post("equb_out", {mode, amount: amt, date: calQo.get(), purpose, sid: uid()}, "b_qo", "m_qo", () => {
+    $("qo_amt").value = ""; $("qo_purpose").value = ""; loadEqubOut();
+  });
+});
+function renderEqub(box, rep) {
+  box.appendChild(sumBox([[t("eq_in"), fmt(rep.totalIn)], [t("eq_outt"), fmt(rep.totalOut)], [t("eq_bal"), fmt(rep.balance)]]));
+  const mh = [{t: "", c: "l"}].concat(Array.from({length: 13}, (_, i) => mName(i + 1)), [t("col_total")]);
+  const row = (lb, a, tt) => [{t: lb, c: "l"}].concat(a.map(v => ({t: v ? fmt(v) : "·", c: v ? "n" : "n z"})), [N(tt)]);
+  if (!rep.m) box.appendChild(tbl(mh, [row(t("eq_in"), rep.monthIn, rep.totalIn), row(t("eq_outt"), rep.monthOut, rep.totalOut)], null, "mt"));
+  if (!rep.rows.length && !rep.orows.length) return none(box);
+  if (rep.rows.length) {
+    box.appendChild(el("h3", t("eq_in"), "sh"));
+    const w = tbl([{t: t("c_no"), c: "rk"}, t("eq_kind"), {t: t("c_amount"), c: "n"}, t("eq_no"), t("c_date"), t("eq_by"), t("eq_rc"), t("c_addnote"), t("eq_dur")],
+      rep.rows.map((r, i) => [RK(i), r.kind, N(r.amount), r.no ? r.no + "ኛ" : "·", r.date, r.by, "·", r.note || "·", r.dur || "·"]),
+      ["", "", N(rep.totalIn), "", "", "", "", "", ""]);
+    w.querySelectorAll("tbody tr").forEach((tr, i) => {
+      const u = rep.rows[i].receipt; if (!u) return;
+      const td = tr.cells[6]; td.textContent = "";
+      const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = "📎"; td.appendChild(a);
+    });
+    box.appendChild(w);
+  }
+  if (rep.orows.length) {
+    box.appendChild(el("h3", t("eq_outt"), "sh"));
+    box.appendChild(tbl([{t: t("c_no"), c: "rk"}, t("c_date"), {t: t("c_amount"), c: "n"}, t("qo_purpose"), t("c_type")],
+      rep.orows.map((r, i) => [RK(i), r.date, N(r.amount), r.purpose, r.mode]), ["", "", N(rep.totalOut), "", ""]));
+  }
+}
 
 /* ===== ተጠቃሚዎች ===== */
 let USERS = [], UMETA = {roles: [], nextId: ""};
@@ -1831,7 +1976,8 @@ const SETROWS = [
   ["sales", [["sales.rec", "ss_rec"], ["sales.daily", "ss_daily"], ["sales.weekly", "ss_weekly"], ["sales.monthly", "ss_monthly"]]],
   ["stock", [["stock.rec", "s_buy"], ["stock.iss", "s_out"], ["stock.wst", "s_wst"], ["stock.items", "s_cat"], ["stock.cur", "s_cur"], ["stock.carry", "s_carry"], ["stock.daily", "s_daily"], ["stock.weekly", "s_weekly"], ["stock.monthly", "s_monthly"], ["stock.total", "s_total"]]],
   ["payroll", [["payroll.emp", "s_emp"], ["payroll.pay", "s_pay"], ["payroll.rep", "s_rep"]]],
-  ["opex", [["opex.rec", "s_rec"], ["opex.rep", "s_rep"]]],
+  ["opex", [["opex.rec", "s_rec"], ["opex.rep", "s_rep"], ["equb.rec", "s_equb"], ["equb.rep", "s_equb_rep"], ["equb.out", "s_equb_out"]]],
+  ["ext", [["ext.rec", "s_exp_rec"], ["ext.daily", "s_daily"], ["ext.mon", "s_mon"], ["ext.rep", "s_mons"]]],
   ["menu", [["menu", "sec_menu"]]],
   ["summary", [["summary", "sec_summary"]]],
   ["records", [["records", "sec_records"]]],
@@ -1878,7 +2024,7 @@ function renderPermTable() {
       tr.appendChild(el("td", (list.length > 1 ? "" : ICONS[sec] + " ") + t(lbl), list.length > 1 ? "sub" : ""));
       ["v", "a", "e", "d"].forEach(b => {
         const td = el("td", null, "cb");
-        if (PM.res[res].indexOf(b) >= 0) {
+        if (PM.res[res] && PM.res[res].indexOf(b) >= 0) {
           const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = (PW[res] || "").indexOf(b) >= 0; cb.disabled = lock;
           cb.onchange = () => {
             let s = PW[res] || "";
@@ -1922,7 +2068,7 @@ $("st_del").addEventListener("click", async () => {
 });
 
 /* ===== Settings: የማስተካከያ ጊዜ ገደብ ===== */
-const EWDS = ["opex", "sales", "stock", "issue", "waste", "emp", "pay"];
+const EWDS = ["opex", "sales", "stock", "issue", "waste", "emp", "pay", "equb", "equbout", "ext"];
 let EW = {ds: "", days: [], pend: {}, def: 24}, EWREQ = 0;
 const ewCur = x => x.hours === null ? "default" : String(x.hours);
 function ewOpts(sl) {
@@ -2000,7 +2146,8 @@ $("ew_save").addEventListener("click", async () => {
 /* ===== ሪፖርቶች ===== */
 const KINDS = {"sales/daily": "date", "sales/weekly": "week", "sales/monthly": "year",
   "stock/cur": "", "stock/daily": "date", "stock/weekly": "week", "stock/monthly": "year", "stock/total": "",
-  "payroll/rep": "month", "opex/mon": "month", "opex/rep": "year", "summary/rep": "year"};
+  "payroll/rep": "month", "opex/mon": "month", "opex/rep": "year", "opex/eqrep": "year", "opex/eqmon": "month",
+  "ext/daily": "date", "ext/mon": "month", "ext/rep": "year", "summary/rep": "year"};
 
 function nav(label, onPrev, onNext) {
   const d = el("div", null, "ynav");
@@ -2067,6 +2214,11 @@ function requestFor() {
     case "payroll/rep":   return ["rep_payroll", {y: RC.month.y, m: RC.month.m}];
     case "opex/mon":      return ["rep_opex_month", {y: RC.month.y, m: RC.month.m}];
     case "opex/rep":      return ["rep_opex", {y: RC.year}];
+    case "opex/eqrep":    return ["rep_equb", {y: RC.year}];
+    case "opex/eqmon":    return ["rep_equb", {y: RC.month.y, m: RC.month.m}];
+    case "ext/daily":     return ["rep_ext", {mode: "daily", date: RC.date}];
+    case "ext/mon":       return ["rep_ext", {mode: "month", y: RC.month.y, m: RC.month.m}];
+    case "ext/rep":       return ["rep_ext", {mode: "year", y: RC.year}];
     case "summary/rep":   return ["rep_summary", {y: RC.year}];
   }
   return null;
@@ -2084,6 +2236,11 @@ function titleFor() {
     case "payroll/rep":   return RC.pv === "staff" ? t("staff_list2") : t("payroll_title", mName(RC.month.m), RC.month.y);
     case "opex/mon":      return t("opex_month_title", mName(RC.month.m), RC.month.y);
     case "opex/rep":      return t("s_mons") + " — " + t("opex_year", RC.year);
+    case "opex/eqrep":    return t("equb_year", RC.year);
+    case "opex/eqmon":    return t("equb_month", mName(RC.month.m), RC.month.y);
+    case "ext/daily":     return t("pg_ext") + " — " + ethText(RC.date);
+    case "ext/mon":       return t("pg_ext") + " — " + mName(RC.month.m) + " " + RC.month.y;
+    case "ext/rep":       return t("pg_ext") + " — " + t("opex_year", RC.year);
     case "summary/rep":   return t("sum_title", RC.year);
   }
   return "";
@@ -2096,7 +2253,7 @@ async function loadReport() {
   if (!rq) return;
   const my = ++REQ;
   buildControls();
-  $("rep").classList.toggle("wide", /monthly|opex|summary|payroll/.test(SEC + "/" + SUB));
+  $("rep").classList.toggle("wide", /monthly|opex|ext|summary|payroll/.test(SEC + "/" + SUB));
   $("rt").textContent = titleFor(); $("rbrand").textContent = t("app") + " — " + titleFor();
   $("rb").innerHTML = ""; $("rb").appendChild(el("div", t("loading"), "hint")); $("rg").textContent = ""; $("pr").hidden = true;
   let j;
@@ -2128,6 +2285,9 @@ function drawReport() {
     case "payroll/rep": renderPayroll(box, rep); break;
     case "opex/mon": renderOpexMonth(box, rep); break;
     case "opex/rep": renderOpex(box, rep); grid = true; break;
+    case "opex/eqmon": case "opex/eqrep": renderEqub(box, rep); grid = true; break;
+    case "ext/daily": case "ext/mon": renderOpexMonth(box, rep); break;
+    case "ext/rep": renderOpex(box, rep); grid = true; break;
     case "summary/rep": renderSummary(box, rep); break;
   }
   $("rg").textContent = t("gen") + rep.generated;
@@ -2230,6 +2390,18 @@ function renderPayroll(box, rep) {
     ["", t("sum"), N(rep.salary), N(rep.bonus), "", N(rep.total)]));
 }
 function renderOpexMonth(box, rep) {
+  if (SEC === "ext") {
+    box.appendChild(sumBox([[t("pay_total"), fmt(rep.total)]]));
+    if (!rep.rows.length) return none(box);
+    const w = tbl([{t: t("c_no"), c: "rk"}, t("eq_by"), t("c_cause"), t("c_reason"), {t: t("c_amount"), c: "n"}, t("c_receipt"), t("c_addnote"), t("rc_file")],
+      rep.rows.map((r, i) => [RK(i), r.payer || "·", r.cause || "·", {t: r.reason, s: r.d + " " + mName(rep.m) + " " + rep.y}, N(r.amount), r.receipt || "·", r.note || "·", "·"]),
+      ["", "", "", t("sum"), N(rep.total), "", "", ""]);
+    w.querySelectorAll("tbody tr").forEach((tr, i) => {
+      const u = rep.rows[i].file; if (!u) return;
+      const a = el("a", "📎"); a.href = u; a.target = "_blank"; a.rel = "noopener"; tr.cells[7].textContent = ""; tr.cells[7].appendChild(a);
+    });
+    box.appendChild(w); return;
+  }
   box.appendChild(sumBox([[t("fixed"), fmt(rep.fixed)], [t("temp"), fmt(rep.temp)], [t("pay_total"), fmt(rep.total)]]));
   if (!rep.rows.length) return none(box);
   box.appendChild(tbl([{t: t("c_no"), c: "rk"}, t("c_exp_type"), t("c_cause"), t("c_reason"), {t: t("c_amount"), c: "n"}, t("c_receipt"), t("c_addnote")],
@@ -2240,20 +2412,20 @@ function renderOpex(box, rep) {
   box.appendChild(sumBox([[t("year_total"), fmt(rep.total)]], true));
   if (!rep.rows.length) return none(box);
   const head = [t("c_no"), {t: t("c_reason"), c: "l"}].concat(Array.from({length: 13}, (_, i) => mName(i + 1)), [t("col_total")]);
-  const rows = rep.rows.map((r, i) => [{t: i + 1}, {t: r.reason, s: t(r.type), c: "l"}].concat(r.months.map(v => ({t: v ? fmt(v) : "·", c: v ? "n" : "n z"})), [N(r.total)]));
+  const rows = rep.rows.map((r, i) => [{t: i + 1}, {t: r.reason, s: SEC === "ext" ? "" : t(r.type), c: "l"}].concat(r.months.map(v => ({t: v ? fmt(v) : "·", c: v ? "n" : "n z"})), [N(r.total)]));
   const foot = [{t: ""}, {t: t("sum"), c: "l"}].concat(rep.monthTotals.map(v => ({t: v ? fmt(v) : "·", c: "n"})), [N(rep.total)]);
   box.appendChild(tbl(head, rows, foot, "mt"));
 }
 function renderSummary(box, rep) {
   const T = rep.totals;
-  box.appendChild(sumBox([[t("c_sales_t"), fmt(T.sales)], [t("c_diff"), fmt(T.diff)]]));
+  box.appendChild(sumBox([[t("c_sales_t"), fmt(T.sales)], [t("c_diff"), fmt(T.diff)], [t("c_equb"), fmt(T.equb)], [t("c_diff2"), fmt(T.diff2)]]));
   const nd = v => ({t: fmt(v), c: v < 0 ? "n neg" : "n"});
-  const rows = Array.from({length: 13}, (_, i) => [mName(i + 1), N(rep.sales[i]), N(rep.purchase[i]), N(rep.stock[i]), N(rep.waste[i]), nd(rep.used[i]), N(rep.payroll[i]), N(rep.opex[i]), nd(rep.diff[i])]);
+  const rows = Array.from({length: 13}, (_, i) => [mName(i + 1), N(rep.sales[i]), N(rep.purchase[i]), N(rep.stock[i]), N(rep.waste[i]), nd(rep.used[i]), N(rep.payroll[i]), N(rep.opex[i]), nd(rep.diff[i]), nd(rep.equb[i]), nd(rep.diff2[i])]);
   const head = [
-    [{t: t("c_month"), rs: 2}, {t: t("c_sales_t"), c: "n", rs: 2}, {t: t("c_purch"), c: "ctr", cs: 4}, {t: t("c_payroll"), c: "n", rs: 2}, {t: t("c_opex"), c: "n", rs: 2}, {t: t("c_diff"), c: "n", rs: 2}],
+    [{t: t("c_month"), rs: 2}, {t: t("c_sales_t"), c: "n", rs: 2}, {t: t("c_purch"), c: "ctr", cs: 4}, {t: t("c_payroll"), c: "n", rs: 2}, {t: t("c_opex"), c: "n", rs: 2}, {t: t("c_diff"), c: "n", rs: 2}, {t: t("c_equb"), c: "n", rs: 2}, {t: t("c_diff2"), c: "n", rs: 2}],
     [{t: t("sum_p_total"), c: "n"}, {t: t("sum_p_stock"), c: "n"}, {t: t("sum_p_waste"), c: "n"}, {t: t("sum_p_used"), c: "n"}]
   ];
-  box.appendChild(tbl(head, rows, [t("sum"), N(T.sales), N(T.purchase), N(T.stock), N(T.waste), nd(T.used), N(T.payroll), N(T.opex), nd(T.diff)]));
+  box.appendChild(tbl(head, rows, [t("sum"), N(T.sales), N(T.purchase), N(T.stock), N(T.waste), nd(T.used), N(T.payroll), N(T.opex), nd(T.diff), nd(T.equb), nd(T.diff2)]));
   box.appendChild(el("div", t("sum_formula"), "hint"));
 }
 
@@ -2276,6 +2448,13 @@ const RECDEF = {
   opex: {cols: [[8, "c_cause"], [1, "c_reason"], [2, "c_type"], [3, "c_amount"], [4, "c_date"], [7, "c_receipt"], [6, "c_addnote"], [5, "c_by"]],
     fields: [{k: "cause", i: 8, ty: "text", lb: "c_cause"}, {k: "reason", i: 1, ty: "text", lb: "c_reason"}, {k: "type", i: 2, ty: "ft", lb: "c_type"}, {k: "amount", i: 3, ty: "num", lb: "c_amount"}, {k: "date", i: 4, ty: "date", lb: "c_date"}, {k: "receipt", i: 7, ty: "text", lb: "c_receipt"}, {k: "note", i: 6, ty: "text", lb: "c_addnote"}]}
 };
+RECDEF.equb = {cols: [[0, "c_time"], [1, "eq_kind"], [2, "c_amount"], [3, "eq_no"], [4, "c_date"], [5, "eq_by"], [6, "eq_rc"], [7, "c_addnote"], [8, "c_by"]],
+  fields: [{k: "kind", i: 1, ty: "text", lb: "eq_kind"}, {k: "amount", i: 2, ty: "num", lb: "c_amount"}, {k: "no", i: 3, ty: "text", lb: "eq_no"}, {k: "date", i: 4, ty: "date", lb: "c_date"}, {k: "by", i: 5, ty: "text", lb: "eq_by"}, {k: "note", i: 7, ty: "text", lb: "c_addnote"}]};
+RECDEF.equbout = {cols: [[0, "c_time"], [1, "c_amount"], [2, "c_date"], [3, "qo_purpose"], [4, "c_type"], [5, "c_by"]],
+  fields: [{k: "amount", i: 1, ty: "num", lb: "c_amount"}, {k: "date", i: 2, ty: "date", lb: "c_date"}, {k: "purpose", i: 3, ty: "text", lb: "qo_purpose"}]};
+RECDEF.equb.cols.push([9, "eq_dur"]);
+RECDEF.ext = {cols: [[8, "c_cause"], [1, "c_reason"], [2, "eq_by"], [3, "c_amount"], [4, "c_date"], [7, "c_receipt"], [9, "rc_file"], [6, "c_addnote"], [5, "c_by"]],
+  fields: RECDEF.opex.fields.map(f => f.k === "type" ? {k: "by", i: 2, ty: "text", lb: "eq_by"} : f)};
 let RECROWS = [];
 function fillRds() {
   const keep = $("rds").value || "sales";
@@ -2314,6 +2493,7 @@ function renderRecs() {
     def.cols.forEach(c => {
       const cell = el("td", r.v[c[0]]), note = r.ed && r.ed[c[0]];
       if (note) { cell.className = "edited"; cell.dataset.tip = note; cell.tabIndex = 0; }
+      if (/^https:\/\//.test(r.v[c[0]])) { const a = el("a", "📎"); a.href = r.v[c[0]]; a.target = "_blank"; a.rel = "noopener"; cell.textContent = ""; cell.appendChild(a); }
       tr.appendChild(cell);
     });
     const td = el("td"), acts = el("div", null, "acts");
